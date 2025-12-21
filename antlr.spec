@@ -20,6 +20,11 @@ Patch1:		%{name}-%{version}-newgcc.patch
 # see BZ#848662
 Patch2:		antlr-examples-license.patch
 
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires:	mono
 BuildRequires:	mono-winforms
 BuildRequires:	ant
