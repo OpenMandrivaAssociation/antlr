@@ -126,8 +126,8 @@ find . -name "*.jar" -exec rm -f {} \;
 # Adapt py2 bits
 find . -name "*.py" |xargs 2to3 -w
 cp -p %{SOURCE1} build.xml
-%patch1
-%patch2 -p1
+%patch 1
+%patch 2 -p1
 # CRLF->LF
 sed -i 's/\r//' LICENSE.txt
 
