@@ -18,6 +18,8 @@ Source3:	http://repo2.maven.org/maven2/%{name}/%{name}/%{version}/%{name}-%{vers
 Patch1:		%{name}-%{version}-newgcc.patch
 # see BZ#848662
 Patch2:		antlr-examples-license.patch
+# 2to3 and distutils are gone. The runtime is patched for Python 3.
+Patch3:		antlr-2.7.7-python3.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -122,11 +124,10 @@ Python runtime support for ANTLR-generated parsers
 %setup -q
 # remove all binary libs
 find . -name "*.jar" -exec rm -f {} \;
-# Adapt py2 bits
-find . -name "*.py" |xargs 2to3 -w
 cp -p %{SOURCE1} build.xml
 %patch 1
 %patch 2 -p1
+%patch 3 -p1
 # CRLF->LF
 sed -i 's/\r//' LICENSE.txt
 
