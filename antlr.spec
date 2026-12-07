@@ -30,6 +30,8 @@ BuildRequires:	ant
 # javadoc is in the current JDK bindir, not the old java-javadoc doc package.
 BuildRequires:	java-current-devel
 BuildRequires:	jpackage-utils javapackages-tools javapackages-local >= 5.3.0
+# The depmap helper moved out of javapackages-tools.
+BuildRequires:	javapackages-compat
 
 Requires:	jpackage-utils
 Requires:	java-headless >= 1.8.0
