@@ -26,12 +26,10 @@ BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
-BuildRequires:	mono
-BuildRequires:	mono-winforms
 BuildRequires:	ant
-BuildRequires:	java-javadoc
+# javadoc is in the current JDK bindir, not the old java-javadoc doc package.
+BuildRequires:	java-current-devel
 BuildRequires:	jpackage-utils javapackages-tools javapackages-local >= 5.3.0
-BuildRequires:	java-devel >= 1.8.0
 
 Requires:	jpackage-utils
 Requires:	java-headless >= 1.8.0
@@ -132,10 +130,14 @@ cp -p %{SOURCE1} build.xml
 sed -i 's/\r//' LICENSE.txt
 
 %build
+# ant runs javadoc from PATH. rpmbuild does not source profile.d.
+export JAVA_HOME="%{_jvmdir}/java"
+export PATH="${JAVA_HOME}/bin:${PATH}"
 ant -Dj2se.apidoc=%{_javadocdir}/java
 cp work/lib/antlr.jar .  # make expects to find it here
 export CLASSPATH=.
-%configure --without-examples
+# The C# runtime is not packaged, and mono is not built for aarch64.
+%configure --without-examples --disable-csharp
 make CXXFLAGS="${CXXFLAGS} -fPIC" DEBUG=1 verbose=1
 rm antlr.jar			 # no longer needed
 
